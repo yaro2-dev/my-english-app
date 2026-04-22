@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spider English - Fairy World</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #6c5ce7;
+            --accent-color: #ff7675;
+            --magic-gradient: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 25%, #fab1a0 50%, #55efc4 75%, #81ecec 100%);
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            /* Казковий багатоколірний фон */
+            background: var(--magic-gradient);
+            background-attachment: fixed;
+            color: #333;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Силуети павучків на фоні */
+        body::before {
+            content: "🕷";
+            position: fixed;
+            top: 10%; left: 5%;
+            font-size: 100px;
+            opacity: 0.1;
+            transform: rotate(-20deg);
+            z-index: -1;
+        }
+        body::after {
+            content: "🕸";
+            position: fixed;
+            bottom: 10%; right: 5%;
+            font-size: 150px;
+            opacity: 0.1;
+            z-index: -1;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-bottom: 3px solid rgba(255,255,255,0.3);
+        }
+
+        h1 { 
+            font-family: 'Fredoka One', cursive; 
+            margin: 0; 
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            font-size: 2.5rem;
+        }
+
+        .nav-buttons { margin-top: 15px; }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            border: none;
+            border-radius: 50px;
+            margin: 5px;
+            font-family: 'Fredoka One', cursive;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 6px 0 #4834d4;
+            background: #6c5ce7;
+            color: white;
+        }
+
+        button:active { transform: translateY(4px); box-shadow: 0 2px 0 #4834d4; }
+        .btn-test { background: #fdcb6e; box-shadow: 0 6px 0 #e1b12c; }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 20px;
+            padding: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 25px;
+            padding: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            cursor: pointer;
+            border: 4px solid white;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .card:hover { transform: scale(1.08); border-color: #6c5ce7; }
+        .card .emoji { font-size: 60px; margin-bottom: 10px; display: block; }
+        .card p { font-weight: bold; font-size: 1rem; margin: 0; color: #2d3436; }
+
+        #test-area {
+            display: none;
+            max-width: 800px;
+            margin: 40px auto;
+            text-align: center;
+        }
+
+        .question-title {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: #6c5ce7;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            display: inline-block;
+        }
+
+        /* ПАВУЧОК, ЩО ВІБРУЄ ЛАПКАМИ */
+        #success-overlay {
+            display: none;
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1000;
+            text-align: center;
+        }
+
+        .spider-container {
+            position: relative;
+            width: 250px;
+            height: 250px;
+        }
+
+        .spider-body {
+            width: 200px;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
+            animation: vibrate 0.1s infinite; /* Ефект вібрації */
+        }
+
+        @keyframes vibrate {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(2px, -2px) rotate(1deg); }
+            50% { transform: translate(-2px, 2px) rotate(-1deg); }
+            75% { transform: translate(2px, 2px) rotate(1deg); }
+            100% { transform: translate(-2px, -2px) rotate(-1deg); }
+        }
+
+        .good-job-text {
+            font-family: 'Fredoka One', cursive;
+            font-size: 4rem;
+            color: #fff;
+            text-shadow: 4px 4px 0px #6c5ce7;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .grid-container { grid-template-columns: repeat(2, 1fr); padding: 10px; }
+            h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Додаткові силуети павучків для декору -->
+<div style="position:fixed; top:40%; right:10%; opacity:0.1; font-size:80px; z-index:-1; transform: rotate(15deg);">🕷️</div>
+<div style="position:fixed; bottom:20%; left:15%; opacity:0.1; font-size:120px; z-index:-1; transform: rotate(-10deg);">🕷️</div>
+
+<header>
+    <h1>🕷️ Fairy Spider English 🕸️</h1>
+    <div class="nav-buttons">
+        <button class="btn-study" onclick="showStudy()">ВИВЧАТИ 🎨</button>
+        <button class="btn-test" onclick="showTest()">ГРАТИ ✨</button>
+    </div>
+</header>
+
+<div id="study-area" class="grid-container"></div>
+
+<div id="test-area">
+    <div class="question-title" id="test-question">Натисни...</div>
+    <div id="test-options" class="grid-container"></div>
+</div>
+
+<!-- Екран успіху з вібруючим павучком -->
+<div id="success-overlay">
+    <div class="spider-container">
+        <!-- Використовуємо велике зображення милого павучка -->
+        <img src="https://cdn-icons-png.flaticon.com/512/2311/2311545.png" class="spider-body" alt="Spider">
+    </div>
+    <div class="good-job-text">GOOD JOB!</div>
+</div>
+
+<script>
+    const phrases = [
+        { text: "Wake up", img: "⏰" }, { text: "Wash your face", img: "💦" },
+        { text: "Brush your teeth", img: "🪥" }, { text: "Comb your hair", img: "🪮" },
+        { text: "Get dressed", img: "👕" }, { text: "Eat breakfast", img: "🥣" },
+        { text: "Drink milk", img: "🥛" }, { text: "Put on shoes", img: "👟" },
+        { text: "Wave goodbye", img: "👋" }, { text: "Hug mommy", img: "🫂" },
+        { text: "Walk to school", img: "🏫" }, { text: "Sit down", img: "🪑" },
+        { text: "Stand up", img: "🧍" }, { text: "Open the book", img: "📖" },
+        { text: "Read a story", img: "📚" }, { text: "Draw a sun", img: "☀️" },
+        { text: "Paint a flower", img: "🎨" }, { text: "Color the cat", img: "🖍️" },
+        { text: "Write your name", img: "✍️" }, { text: "Cut the paper", img: "✂️" },
+        { text: "Glue the pieces", img: "🧪" }, { text: "Listen to music", img: "🎧" },
+        { text: "Sing a song", img: "🎤" }, { text: "Dance with me", img: "💃" },
+        { text: "Clap your hands", img: "👏" }, { text: "Stomp your feet", img: "👣" },
+        { text: "Jump high", img: "🦘" }, { text: "Run fast", img: "🏃" },
+        { text: "Hop like a frog", img: "🐸" }, { text: "Spin around", img: "🌀" },
+        { text: "Touch your nose", img: "👃" }, { text: "Close your eyes", img: "🙈" },
+        { text: "Stick out tongue", img: "👅" }, { text: "Shake your head", img: "🫨" },
+        { text: "Wiggle your fingers", img: "👐" }, { text: "Kick the ball", img: "⚽" },
+        { text: "Catch the ball", img: "⚾" }, { text: "Throw the ball", img: "🥎" },
+        { text: "Ride a bike", img: "🚲" }, { text: "Slide down", img: "🛝" },
+        { text: "Swing high", img: "🪽" }, { text: "Build a tower", img: "🗼" },
+        { text: "Play with toys", img: "🧸" }, { text: "Share a toy", img: "🤝" },
+        { text: "Clean the room", img: "🧹" }, { text: "Pick up blocks", img: "🧱" },
+        { text: "Wash your hands", img: "🧼" }, { text: "Dry your hands", img: "🧤" },
+        { text: "Eat an apple", img: "🍎" }, { text: "Peel a banana", img: "🍌" },
+        { text: "Drink some water", img: "🚰" }, { text: "Pour the juice", img: "🧃" },
+        { text: "Set the table", img: "🍽️" }, { text: "Help daddy", img: "👨‍🔧" },
+        { text: "Feed the dog", img: "🐕" }, { text: "Pet the cat", img: "🐈" },
+        { text: "Watch a bird", img: "🐦" }, { text: "Smell a flower", img: "🌸" },
+        { text: "Water the plants", img: "🪴" }, { text: "Dig a hole", img: "🕳️" },
+        { text: "Plant a seed", img: "🌱" }, { text: "Climb a tree", img: "🌳" },
+        { text: "Look at stars", img: "✨" }, { text: "Blow bubbles", img: "🫧" },
+        { text: "Pop a bubble", img: "💥" }, { text: "Fly a kite", img: "🪁" },
+        { text: "Swim in water", img: "🏊" }, { text: "Splash around", img: "💦" },
+        { text: "Wear a hat", img: "👒" }, { text: "Find the key", img: "🔑" },
+        { text: "Open the box", img: "📦" }, { text: "Close the door", img: "🚪" },
+        { text: "Turn on light", img: "💡" }, { text: "Turn off light", img: "🌑" },
+        { text: "Ring the bell", img: "🔔" }, { text: "Phone grandma", img: "📞" },
+        { text: "Take a photo", img: "📸" }, { text: "Smile at me", img: "😊" },
+        { text: "Give a high five", img: "✋" }, { text: "Blow a kiss", img: "😘" },
+        { text: "Wait for me", img: "⏳" }, { text: "Hold my hand", img: "🤝" },
+        { text: "Cross the road", img: "🛣️" }, { text: "Ride the bus", img: "🚌" },
+        { text: "Count to ten", img: "🔟" }, { text: "Match colors", img: "🌈" },
+        { text: "Sort the shapes", img: "📐" }, { text: "Fix the puzzle", img: "🧩" },
+        { text: "Tie your laces", img: "👟" }, { text: "Zip the coat", img: "🧥" },
+        { text: "Take a bath", img: "🛀" }, { text: "Dry your body", img: "🧣" },
+        { text: "Put on pajamas", img: "🛌" }, { text: "Go to bed", img: "😴" },
+        { text: "Kiss goodnight", img: "💋" }, { text: "Close the book", img: "📕" },
+        { text: "Sleep tight", img: "💤" }, { text: "Dream a dream", img: "💭" },
+        { text: "Wake up happy", img: "🌞" }, { text: "Love your family", img: "❤️" }
+    ];
+
+    const studyArea = document.getElementById('study-area');
+    const testArea = document.getElementById('test-area');
+    const testOptions = document.getElementById('test-options');
+    const successOverlay = document.getElementById('success-overlay');
+
+    function speak(text, callback) {
+        const ut = new SpeechSynthesisUtterance(text);
+        ut.lang = 'en-US';
+        ut.rate = 0.8;
+        if (callback) ut.onend = callback;
+        window.speechSynthesis.speak(ut);
+    }
+
+    function showStudy() {
+        testArea.style.display = 'none';
+        studyArea.style.display = 'grid';
+        studyArea.innerHTML = '';
+        phrases.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `<span class="emoji">${item.img}</span><p>${item.text}</p>`;
+            card.onclick = () => speak(item.text);
+            studyArea.appendChild(card);
+        });
+    }
+
+    function showTest() {
+        studyArea.style.display = 'none';
+        testArea.style.display = 'block';
+        generateQuestion();
+    }
+
+    function generateQuestion() {
+        testOptions.innerHTML = '';
+        const correct = phrases[Math.floor(Math.random() * phrases.length)];
+        let options = [correct];
+        while(options.length < 4) {
+            let rand = phrases[Math.floor(Math.random() * phrases.length)];
+            if(!options.includes(rand)) options.push(rand);
+        }
+        options.sort(() => Math.random() - 0.5);
+
+        document.getElementById('test-question').innerText = `Find: "${correct.text}"`;
+
+        options.forEach(opt => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `<span class="emoji">${opt.img}</span>`;
+            card.onclick = () => {
+                if (opt === correct) {
+                    // ПРАВИЛЬНА ВІДПОВІДЬ:
+                    // 1. Озвучуємо фразу
+                    speak(correct.text, () => {
+                        // 2. Після фрази показуємо павучка і кажемо Good Job
+                        successOverlay.style.display = 'block';
+                        speak("Good job");
+                        setTimeout(() => {
+                            successOverlay.style.display = 'none';
+                            generateQuestion();
+                        }, 2500);
+                    });
+                } else {
+                    card.style.borderColor = "#ff7675";
+                    speak("Try again");
+                }
+            };
+            testOptions.appendChild(card);
+        });
+    }
+
+    showStudy();
+</script>
+
+</body>
+</html>
